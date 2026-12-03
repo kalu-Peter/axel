@@ -420,6 +420,17 @@
             margin-top: 4px;
         }
 
+        .video-card .video-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: .9rem;
+            color: #c4302b;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .video-card .video-link:hover { text-decoration: underline; }
+
         .gallery-section {
             padding: 60px 0;
             background: #F7F4EF;
@@ -702,6 +713,11 @@
             <div class="videos-kicker">Neueste Videos · Recent Videos</div>
             <h2 class="videos-title" id="videos-title">Aus Diani – From Diani</h2>
             <div class="videos-grid">
+                <article class="video-card" data-video-id="qbOIldqZqrQ">
+                    <div class="video-frame"></div>
+                    <h3>Security in Kenya: Who steal the telefon number</h3>
+                    <p>Sicherheit in Kenia: Wer stiehlt die Telefonnummer?</p>
+                </article>
                 <article class="video-card" data-video-id="Eo0n_D11hSU">
                     <div class="video-frame"></div>
                     <h3>Interview mit meinem Lieblings-Apotheker in Diani - Kenia: Was meint er zu Ebola und Malaria</h3>
@@ -711,11 +727,6 @@
                     <div class="video-frame"></div>
                     <h3>Our home is going to change</h3>
                     <p>Unser Zuhause wird sich verändern</p>
-                </article>
-                <article class="video-card" data-video-id="nMNAFm5IZ4Y">
-                    <div class="video-frame"></div>
-                    <h3>Ferien von Diani aus nach Madagaskar</h3>
-                    <p>A holiday from Diani to Madagascar</p>
                 </article>
             </div>
         </section>
@@ -833,6 +844,15 @@
             });
 
             frame.appendChild(button);
+
+            const url = `https://youtu.be/${id}`;
+            const link = document.createElement('a');
+            link.className = 'video-link';
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = url;
+            card.appendChild(link);
         });
 
         const backgroundSections = document.querySelectorAll('section[data-bg]');
