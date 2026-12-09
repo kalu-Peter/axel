@@ -708,7 +708,8 @@
             </div>
         </section>
 
-        <!-- Recent videos: set data-video-id to each YouTube video's ID -->
+        <!-- Recent videos: filled automatically from videos.json (updated by .github/workflows/update-videos.yml).
+             The cards below are only a fallback if videos.json can't be loaded. -->
         <section class="videos-section" data-bg="#F7F4EF" aria-labelledby="videos-title">
             <div class="videos-kicker">Neueste Videos · Recent Videos</div>
             <h2 class="videos-title" id="videos-title">Aus Diani – From Diani</h2>
@@ -821,8 +822,30 @@
     </div>
 
     <script>
+        // Recent videos: load the latest list from videos.json, fall back to the cards in the HTML
+        const videosGrid = document.querySelector('.videos-grid');
+
+        fetch('videos.json', { cache: 'no-cache' })
+            .then(res => res.ok ? res.json() : Promise.reject(res.status))
+            .then(videos => {
+                if (!Array.isArray(videos) || !videos.length) throw new Error('empty');
+                videosGrid.replaceChildren(...videos.map(video => {
+                    const card = document.createElement('article');
+                    card.className = 'video-card';
+                    card.dataset.videoId = video.id;
+                    const frame = document.createElement('div');
+                    frame.className = 'video-frame';
+                    const heading = document.createElement('h3');
+                    heading.textContent = video.title;
+                    card.append(frame, heading);
+                    return card;
+                }));
+            })
+            .catch(() => { /* keep the fallback cards */ })
+            .finally(() => videosGrid.querySelectorAll('.video-card').forEach(setUpVideoCard));
+
         // Show a thumbnail per video; load the YouTube player only on click
-        document.querySelectorAll('.video-card').forEach(card => {
+        function setUpVideoCard(card) {
             const id = card.dataset.videoId;
             const title = card.querySelector('h3').textContent;
             const frame = card.querySelector('.video-frame');
@@ -853,7 +876,7 @@
             link.rel = 'noopener noreferrer';
             link.textContent = url;
             card.appendChild(link);
-        });
+        }
 
         const backgroundSections = document.querySelectorAll('section[data-bg]');
 
