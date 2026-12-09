@@ -436,28 +436,77 @@
             background: #F7F4EF;
         }
 
+        /* ── Gallery carousel ── */
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
         .gallery-title {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            text-align: center;
-            margin-bottom: 32px;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            line-height: 1.25;
         }
 
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+        .carousel-controls {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
-        .gallery-grid img {
-            display: block;
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
+        .carousel-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             border: 2px solid var(--sage);
+            background: transparent;
+            color: var(--charcoal);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background 0.25s, color 0.25s, opacity 0.25s;
+        }
+
+        .carousel-btn svg { width: 18px; height: 18px; }
+
+        .carousel-btn:hover:not(:disabled),
+        .carousel-btn:focus-visible {
+            background: var(--sage);
+            color: #fff;
+        }
+
+        .carousel-btn:disabled { opacity: 0.35; cursor: default; }
+
+        .carousel-track {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding-bottom: 12px;   /* room for the shadow */
+        }
+
+        .carousel-track::-webkit-scrollbar { display: none; }
+
+        .carousel-item {
+            flex: 0 0 auto;
+            scroll-snap-align: start;
+        }
+
+        /* Fixed height, natural width: landscape photos come out wide, portrait ones narrow */
+        .carousel-item img {
+            display: block;
+            height: 360px;
+            width: auto;
+            max-width: 85vw;
+            object-fit: cover;
+            border-radius: 20px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
         }
-
         /* ── Quote ── */
         .quote-section {
             padding: 80px 20px;
@@ -626,7 +675,8 @@
             .portrait-row { flex-direction: column; gap: 24px; }
             .portrait-contact { text-align: center; }
             .portrait-wrap { max-width: 100%; width: 100%; }
-            .gallery-grid { grid-template-columns: 1fr; }
+            .carousel-item img { height: 260px; }
+            .carousel-btn { width: 38px; height: 38px; }
             .videos-section { padding: 50px 0 20px; }
             .videos-grid { grid-template-columns: 1fr; gap: 32px; }
         }
@@ -779,10 +829,47 @@
 
 <section class="gallery-section" aria-labelledby="gallery-title">
     <div class="container">
-        <h2 class="gallery-title" id="gallery-title">Gallery</h2>
-        <div class="gallery-grid">
-            <img src="image1.jpeg" alt="Visitors enjoying Diani Beach">
-            <img src="image2.jpeg" alt="Axel on Diani Beach">
+        <div class="carousel" aria-roledescription="carousel" aria-labelledby="gallery-title">
+            <div class="carousel-header">
+                <h2 class="gallery-title" id="gallery-title">Gallery</h2>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" type="button" data-slide="prev" aria-label="Previous">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="carousel-btn" type="button" data-slide="next" aria-label="Next">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="carousel-track">
+                <div class="carousel-item"><img src="image1.jpeg" alt="Visitors enjoying Diani Beach" loading="lazy" width="1024" height="768"></div>
+                <div class="carousel-item"><img src="image2.jpeg" alt="Axel on Diani Beach" loading="lazy" width="576" height="1280"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery-section" aria-labelledby="memories-title">
+    <div class="container">
+        <div class="carousel" aria-roledescription="carousel" aria-labelledby="memories-title">
+            <div class="carousel-header">
+                <h2 class="gallery-title" id="memories-title">2007 Beach, 2007 Emily, 2007 Ocean, 2011 Watamu, 2016 Mombasa</h2>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" type="button" data-slide="prev" aria-label="Previous">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button class="carousel-btn" type="button" data-slide="next" aria-label="Next">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="carousel-track">
+                <div class="carousel-item"><img src="images/2007-beach.jpeg" width="1600" height="1200" alt="Axel and Emily on the beach" loading="lazy"></div>
+                <div class="carousel-item"><img src="images/2007-emily.jpeg" width="1600" height="1200" alt="Axel and Emily dressed up" loading="lazy"></div>
+                <div class="carousel-item"><img src="images/2007-ocean.jpeg" width="1600" height="1200" alt="Boats on the ocean at low tide" loading="lazy"></div>
+                <div class="carousel-item"><img src="images/2011-watamu.jpeg" width="1600" height="1200" alt="Axel next to an orange Land Rover" loading="lazy"></div>
+                <div class="carousel-item"><img src="images/2016-mombasa.jpeg" width="1200" height="1600" alt="Axel at a beach bar by the sea" loading="lazy"></div>
+            </div>
         </div>
     </div>
 </section>
@@ -877,6 +964,37 @@
             link.textContent = url;
             card.appendChild(link);
         }
+
+        // Gallery carousels: prev/next move one photo at a time and stop at both ends
+        document.querySelectorAll('.carousel').forEach(carousel => {
+            const track = carousel.querySelector('.carousel-track');
+            const items = [...track.querySelectorAll('.carousel-item')];
+            const prev = carousel.querySelector('[data-slide="prev"]');
+            const next = carousel.querySelector('[data-slide="next"]');
+
+            const offset = item => item.offsetLeft - track.offsetLeft;
+            const maxScroll = () => track.scrollWidth - track.clientWidth;
+
+            function updateButtons() {
+                prev.disabled = track.scrollLeft <= 1;
+                next.disabled = track.scrollLeft >= maxScroll() - 1;
+            }
+
+            next.addEventListener('click', () => {
+                const target = items.find(item => offset(item) > track.scrollLeft + 1);
+                track.scrollTo({ left: target ? offset(target) : maxScroll() });
+            });
+
+            prev.addEventListener('click', () => {
+                const target = items.filter(item => offset(item) < track.scrollLeft - 1).pop();
+                track.scrollTo({ left: target ? offset(target) : 0 });
+            });
+
+            track.addEventListener('scroll', updateButtons, { passive: true });
+            window.addEventListener('resize', updateButtons);
+            track.querySelectorAll('img').forEach(img => img.addEventListener('load', updateButtons));
+            updateButtons();
+        });
 
         const backgroundSections = document.querySelectorAll('section[data-bg]');
 
